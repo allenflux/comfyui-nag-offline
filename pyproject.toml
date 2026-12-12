@@ -1,0 +1,15 @@
+[project]
+name = "comfyui-nag-offline"
+description = "Offline-ready, memory-guarded repackaging of ComfyUI-NAG with zero startup pip/network side effects and preflight RAM/VRAM OOM guards."
+version = "1.0.1"
+license = { file = "LICENSE" }
+dependencies = []
+
+[project.urls]
+Repository = "https://github.com/allenflux/comfyui-nag-offline"
+Upstream = "https://github.com/ChenDarYen/ComfyUI-NAG"
+
+[tool.comfy]
+PublisherId = "thirdparty"
+DisplayName = "ComfyUI-NAG (Offline)"
+Icon = ""
