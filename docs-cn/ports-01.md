@@ -1,4 +1,4 @@
-# ComfyUI-NAG · 接线图册
+# NAG · 接线图册
 
 [返回节点索引](../README.md#catalog)
 
@@ -16,15 +16,7 @@
 
 工作流标识 `KSamplerWithNAG`　·　菜单 `sampling`
 
-```mermaid
-flowchart LR
-    N["KSamplerWithNAG"]
-    A["model · MODEL<br/>seed · INT<br/>steps · INT<br/>cfg · FLOAT<br/>另有 11 项"] -->|必填| N
-    N -->|输出| Z["LATENT"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![KSamplerWithNAG · 接线图](art/node-001.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -51,15 +43,7 @@ flowchart LR
 
 工作流标识 `KSamplerWithNAG (Advanced)`　·　菜单 `sampling`
 
-```mermaid
-flowchart LR
-    N["KSamplerWithNAG (Advanced)"]
-    A["model · MODEL<br/>add_noise · COMBO<br/>noise_seed · INT<br/>steps · INT<br/>另有 14 项"] -->|必填| N
-    N -->|输出| Z["LATENT"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![KSamplerWithNAG (Advanced) · 接线图](art/node-002.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -89,15 +73,7 @@ flowchart LR
 
 工作流标识 `SamplerCustomWithNAG`　·　菜单 `sampling/custom_sampling`
 
-```mermaid
-flowchart LR
-    N["SamplerCustomWithNAG"]
-    A["model · MODEL<br/>add_noise · BOOLEAN<br/>noise_seed · INT<br/>cfg · FLOAT<br/>另有 10 项"] -->|必填| N
-    N -->|输出| Z["output · LATENT<br/>denoised_output · LATENT"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![SamplerCustomWithNAG · 接线图](art/node-003.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -124,15 +100,7 @@ flowchart LR
 
 工作流标识 `NAGCFGGuider`　·　菜单 `sampling/custom_sampling/guiders`
 
-```mermaid
-flowchart LR
-    N["NAGCFGGuider"]
-    A["model · MODEL<br/>positive · CONDITIONING<br/>negative · CONDITIONING<br/>nag_negative · CONDITIONING<br/>另有 6 项"] -->|必填| N
-    N -->|输出| Z["GUIDER"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![NAGCFGGuider · 接线图](art/node-004.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -154,15 +122,7 @@ flowchart LR
 
 工作流标识 `NAGGuider`　·　菜单 `sampling/custom_sampling/guiders`
 
-```mermaid
-flowchart LR
-    N["NAGGuider"]
-    A["model · MODEL<br/>conditioning · CONDITIONING<br/>nag_negative · CONDITIONING<br/>nag_scale · FLOAT<br/>另有 4 项"] -->|必填| N
-    N -->|输出| Z["GUIDER"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![NAGGuider · 接线图](art/node-005.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
