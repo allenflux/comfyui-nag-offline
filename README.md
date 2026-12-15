@@ -1,48 +1,74 @@
-<h1 align="center"><img width="100%" src="docs-cn/art/header.svg" alt="NAG · 单独控制采样时负向引导的强度与范围"></h1>
+# NAG
 
-<p align="center"><a href="#catalog"><img src="docs-cn/art/catalog.svg" alt="节点索引" width="144"></a>　<a href="#install"><img src="docs-cn/art/setup.svg" alt="安装指南" width="144"></a></p>
+简体中文 · [English](README.en.md)
 
-在采样时单独传入 NAG 负向条件，调整引导强度和生效范围。可直接使用集成采样器，也可把引导器接入自定义采样流程。
+## 简介
 
-## 使用示例
+在采样时单独传入 NAG 负向条件，调整引导强度和生效范围。
 
-![准备正负向条件 → 单独接入负向引导条件 → 调整引导强度与范围 → 采样并解码潜变量](docs-cn/art/workflow.svg)
+**主要功能**
+
+- 为 NAG 提供独立于常规负向条件的 `nag_negative` 输入
+- 分别调整 `nag_scale`、`nag_tau` 和 `nag_alpha`
+- 同时提供集成采样器和独立引导器
+
+<details>
+<summary>常用参数的可选值</summary>
+
+- [KSamplerWithNAG](docs-cn/ports-01.md#node-1) · `scheduler`  
+  `simple` · `sgm_uniform` · `karras` · `exponential` · `ddim_uniform` · `beta` · `normal` · `linear_quadratic` · `kl_optimal`
+
+</details>
+
+<a name="catalog"></a>
+
+[查看全部 5 个节点及接线图](docs-cn/nodes.md)
+
+## 示例
+
+<details>
+<summary>单独调整负向引导强度</summary>
+
+相关节点　[KSamplerWithNAG](docs-cn/ports-01.md#node-1)
+
+![单独调整负向引导强度](docs-cn/art/workflow.svg)
+
+![KSamplerWithNAG 接线图](docs-cn/art/node-001.svg)
+
+</details>
+
+<details>
+<summary>对比负向引导对主体造型的影响</summary>
+
+![对比负向引导对主体造型的影响](workflow.png)
+
+</details>
+
+## ComfyUI 工作流
+
+在画布上添加 [KSamplerWithNAG](docs-cn/ports-01.md#node-1)。
+
+单独接入负向引导条件，调整引导强度和生效范围。可以直接使用集成采样器，也可以将引导器接入已有的自定义采样流程。
 
 <a name="install"></a>
 
-## 安装与定位
+## 安装
 
-接口参考版本 **1.0.4**　·　**5** 个节点　·　部署基线 **Linux x86_64 / Python 3.12 / ComfyUI 0.48.1**
-
-配置好对应的 Registry 后，执行以下命令。`--no-deps` 会跳过依赖安装，运行时使用镜像和包内提供的依赖。
+先安装 [ComfyUI](https://github.com/Comfy-Org/ComfyUI) 和 `comfy-cli`，将 CLI 指向提供此版本的 Registry。
 
 ```bash
 comfy node install comfyui-nag-offline@1.0.4 --mode local --no-deps --exit-on-fail
 ```
 
-重启 ComfyUI 后，在画布上双击并搜索 **KSamplerWithNAG**。导入 API 工作流时，用下表中的 `class_type` 核对节点标识。
+`--no-deps` 会跳过依赖安装，运行时使用镜像和包中已有的依赖。重启 ComfyUI 后，双击画布搜索 `KSamplerWithNAG`。
 
-<a name="catalog"></a>
+参考环境为 Linux x86_64、Python 3.12 和 ComfyUI 0.48.1。
 
-## 节点索引
+---
 
-点击节点名查看接线图。实线表示必填输入或输出，虚线表示可选输入。`COMBO` 表示下拉选择。端口较多时，图中每组展示前四项，完整顺序见图下方的表格。
-
-| 节点接线图 | 工作流 class_type | 必填 / 可选 | 输出类型 |
-|:---|:---|---:|:---|
-| [KSamplerWithNAG](docs-cn/ports-01.md#node-1) | `KSamplerWithNAG` | 15 / 0 | `LATENT` |
-| [KSamplerWithNAG (Advanced)](docs-cn/ports-01.md#node-2) | `KSamplerWithNAG (Advanced)` | 18 / 0 | `LATENT` |
-| [SamplerCustomWithNAG](docs-cn/ports-01.md#node-3) | `SamplerCustomWithNAG` | 14 / 0 | `LATENT` |
-| [NAGCFGGuider](docs-cn/ports-01.md#node-4) | `NAGCFGGuider` | 10 / 0 | `GUIDER` |
-| [NAGGuider](docs-cn/ports-01.md#node-5) | `NAGGuider` | 8 / 0 | `GUIDER` |
-
-## 参考资料
-
-[打包说明](PACKAGING.md)　 / 　[许可协议](LICENSE)　 / 　[原版说明](#original)
+[打包说明](PACKAGING.md) · [许可协议](LICENSE)
 
 <a name="original"></a>
-
-## 原版说明
 
 <details>
 <summary>展开查看原有文档、来源与版本说明</summary>
